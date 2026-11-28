@@ -39,8 +39,38 @@
 # print("Order total:", order_total)
 
 
-
-def calculate_total(*rest):
-    print(sum(rest))
+# gives data in tuples - args[0] to access
+def calculate_total(*args):
+    print(sum(args))
 
 calculate_total(1,2,3)  
+
+# gives data in dict - args["key"] to access
+def product_info (**kwargs) : 
+    print("Name:", kwargs["name"])
+    print("Price:", kwargs["price"])
+    print("Stock:", kwargs["stock"])
+
+
+
+product_info(name="Rozena 2.1 Red",
+    price=4700,
+    stock=10,
+    color="Red")
+
+# lambda
+
+products = [
+    {"name": "Bat", "price": 4700},
+    {"name": "Ball", "price": 150},
+    {"name": "Net", "price": 1200}
+]
+
+lowest_highest_price_list = sorted( products,  key=lambda product: product["price"])
+print(lowest_highest_price_list)
+
+highest_lowest_price_list = sorted(products,key=lambda product: product["price"], reverse=True)
+print(highest_lowest_price_list)
+
+price_greaterthan_1k = filter(lambda product: product["price"] > 1000 ,products)
+print(list(price_greaterthan_1k))
