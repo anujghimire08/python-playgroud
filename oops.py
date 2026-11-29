@@ -15,3 +15,10 @@ print(bat.getInfo())
 print(bat)
 print(bat.store_name)
 print(Product("sdd",2).store_name)
+
+
+class TableTennisBat(Product): 
+ pass
+
+butterfly_bat = TableTennisBat("Tamca 500", 40000)
+print(butterfly_bat)
