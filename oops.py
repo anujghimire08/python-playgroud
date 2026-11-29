@@ -1,4 +1,5 @@
 class Product: 
+  store_name = "SpinZone"
   def __init__(self,name,price): 
     self.name = name
     self.price = price
@@ -12,3 +13,5 @@ class Product:
 bat = Product("abc",20)
 print(bat.getInfo())
 print(bat)
+print(bat.store_name)
+print(Product("sdd",2).store_name)
