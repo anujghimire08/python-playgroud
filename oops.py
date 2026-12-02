@@ -56,15 +56,33 @@ class School :
   def changeName(cls, newName):
    cls.name = newName
 
+  def __str__(self):
+    return f"{self.name} - is good"
+
+  def __repr__(self):
+   return f"School('{self.name}',Nepal)"
+
+
+
   @staticmethod
   def isNameAvailable(name):
     return bool(name)
+
 
 
 print(School.name)
 School.changeName("abc")
 print(School.name)
 print(School.isNameAvailable(School.name))
-
 jkl = School()
 print(jkl.isNameAvailable(School.name))
+
+print(str(jkl))
+print(repr(jkl))
+
+# Dunder method	Purpose
+# __init__()	Initialize object
+# __str__()	Human-readable string
+# __repr__()	Developer-friendly representation
+# __len__()	Define len()
+# __eq__()	Define ==
