@@ -47,3 +47,24 @@ class TableTennisBat(Product):
 butterfly_bat = TableTennisBat("Tamca 500", 40000, "gyre")
 print(butterfly_bat)
 print(butterfly_bat.getDis)
+
+# Class Method
+class School : 
+  name = "xyz"
+
+  @classmethod
+  def changeName(cls, newName):
+   cls.name = newName
+
+  @staticmethod
+  def isNameAvailable(name):
+    return bool(name)
+
+
+print(School.name)
+School.changeName("abc")
+print(School.name)
+print(School.isNameAvailable(School.name))
+
+jkl = School()
+print(jkl.isNameAvailable(School.name))
