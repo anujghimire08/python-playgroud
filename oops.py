@@ -1,3 +1,4 @@
+from abc import ABC, abstractmethod
 class Product: 
   store_name = "SpinZone"
   def __init__(self,name,price,dis=10): 
@@ -86,3 +87,44 @@ print(repr(jkl))
 # __repr__()	Developer-friendly representation
 # __len__()	Define len()
 # __eq__()	Define ==
+
+
+class Payment(ABC):
+  @abstractmethod
+  def pay(self,amt):
+    pass
+
+class Esewa(Payment):
+    def pay(self, amount):
+        print(f"Paid Rs. {amount} using eSewa")
+
+
+class Khalti(Payment):
+    def pay(self, amount):
+        print(f"Paid Rs. {amount} using Khalti")
+
+payment = Esewa()
+payment.pay(1000)
+
+payment2 = Khalti()
+payment2.pay(2000)
+
+
+products = ["Bat", "Ball", "Net"]
+
+iterator = iter(products)
+while True:
+    try:
+      product = next(iterator)
+      print(product)
+    except StopIteration:
+      break
+
+def get_products():
+   yield "new Bat"
+   yield "new Ball"
+   yield "new Net" 
+  #  yield pauses the function and remembers its state.
+
+newProducts = get_products();
+
