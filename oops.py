@@ -128,3 +128,43 @@ def get_products():
 
 newProducts = get_products();
 
+
+# DECORATOR 
+
+def my_decorator(func):
+  def wrapper():
+    print("start")
+    func()
+    print("end")
+  return wrapper
+
+@my_decorator
+def display_products():
+  print("abc")
+  print("def")
+  print("ghi")
+
+
+# list_products = my_decorator(display_products)
+# list_products()
+# instead of above two lines we can use py built-in @my_decorator and then 
+display_products()
+
+
+def decorator(func):
+    def wrapper(*args, **kwargs):
+        print("Args:", args)
+        print("Kwargs:", kwargs)
+
+        result = func(*args, **kwargs)
+        return result
+
+    return wrapper
+
+
+@decorator
+def add(a, b):
+    return a + b
+
+
+print(add(10, 20))
