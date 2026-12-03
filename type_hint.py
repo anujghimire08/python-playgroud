@@ -8,4 +8,3 @@ def create_userinfo(name:str, age: int, gmail: str, isStudent: bool, hobby: str 
 
 print(create_userinfo("anuuj", 1000,"anuj@gmail.com", True))
 print(type (create_userinfo("anuuj", 1000,"anuj@gmail.com", True)))
-
