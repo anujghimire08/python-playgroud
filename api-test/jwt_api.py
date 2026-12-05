@@ -1,0 +1,74 @@
+from fastapi import FastAPI, HTTPException, Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from datetime import datetime, timezone , timedelta
+import jwt
+
+secret_key ="dhfdksjfdskhfjueyurhfdsfgudef"
+def token_generator(user_id: int, role: str):
+ payload= {"sub" : str(user_id), "role": role, "iat": datetime.now(timezone.utc), "exp": datetime.now(timezone.utc) + timedelta(minutes=15)}
+ token = jwt.encode(payload, secret_key, algorithm="HS256")
+ return token
+
+   
+app = FastAPI(
+    telemetry={
+        "tracing": False,
+        "metrics": False,
+        "logs": False
+    }
+)
+security = HTTPBearer()
+
+@app.get("/")
+def home():
+  return {"message": "SpinZone API is running!"}
+# above is equal to home = app.get("/")(home) -> The actual home() execution happens later, when FastAPI receives a matching GET / request.  
+
+@app.post("/login")
+def loginHandler(username: str, password: str):
+  if(username == "anuj" and password == "12345"):
+     jwt_token = token_generator(101, "ADMIN")
+     return {
+       "access_token": jwt_token,
+       "token_type": "bearer"
+     }
+  raise HTTPException(
+      status_code=401,
+      detail="Invalid Credentials"
+  )
+
+@app.get("/profile")
+def get_profile(credentials: HTTPAuthorizationCredentials = Depends(security)):
+ token = credentials.credentials
+ try: 
+  payload =  jwt.decode(token,secret_key,algorithms=["HS256"], options={
+    "require": ["sub", "role", "iat", "exp"]
+  })
+  
+  return  {
+    "message": "Authenticated",
+    "sub" : payload["sub"],
+    "role" : payload["role"]
+  }
+ except jwt.exceptions.InvalidTokenError: 
+   raise HTTPException(status_code=401, detail="invalid token")
+ 
+ except jwt.exceptions.ExpiredSignatureError: 
+   raise HTTPException(status_code=401, detail="token expired")
+
+def admin_required(credentials: HTTPAuthorizationCredentials = Depends(security)):
+  token = credentials.credentials
+  try: 
+   payload =  jwt.decode(token, secret_key, algorithms=["HS256"], options={"require": ["sub", "role", "iat", "exp"]})
+   if(payload["role"] != "ADMIN"): 
+     raise HTTPException(status_code=403, detail="admin access required")
+   
+   return payload
+  except jwt.InvalidTokenError: 
+    raise HTTPException(status_code=401,detail="invalid token")
+  except jwt.ExpiredSignatureError:
+    raise HTTPException(status_code=401, detail="token expired")
+
+@app.get("/admin")
+def admin_dashboard(response: dict = Depends(admin_required)):
+  return {"message":"welcome to Admin Dashboard", "role": response["role"]}
