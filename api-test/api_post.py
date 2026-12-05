@@ -14,3 +14,14 @@ try:
   print(response.json())
 except requests.exceptions.RequestException as error: 
   print(f"API Failed: {error}")
+
+response = requests.post(
+    "http://127.0.0.1:8000/products",
+    json={
+        "name": "Butterfly Timo Boll",
+        "price": 4500,
+        "stock": 10
+    }
+)
+print(response.status_code)
+print(response.json())

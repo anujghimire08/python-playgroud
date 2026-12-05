@@ -99,3 +99,17 @@ def get_client(x_client_version: str | None = Header(default="unknown")):
 @app.get("/theme")
 def get_theme(theme: str = Cookie(default="light")):
   return {"current theme": theme}
+
+
+class ProductCreate(BaseModel):
+   name : str = Field(min_length=3, max_length=50)
+   price: float = Field(gt=0)
+   stock: int = Field(ge=0)
+
+
+@app.post("/products")
+def create_product(product: ProductCreate):
+  return {
+    "message": "product created",
+    "product": product.model_dump()
+  }
