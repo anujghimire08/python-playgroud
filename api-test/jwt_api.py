@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Depends
+from fastapi import FastAPI, HTTPException, Depends, Path
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from datetime import datetime, timezone , timedelta
 from pydantic import BaseModel, ValidationError , Field, field_validator
@@ -84,3 +84,8 @@ def admin_required(credentials: HTTPAuthorizationCredentials = Depends(security)
 @app.get("/admin")
 def admin_dashboard(response: dict = Depends(admin_required)):
   return {"message":"welcome to Admin Dashboard", "role": response["role"]}
+
+
+@app.get("/products/{product_id}")
+def get_product(product_id: int = Path(ge=1, description="info about product ids")):
+ return {"product_id": product_id}
