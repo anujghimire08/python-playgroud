@@ -1,8 +1,20 @@
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from datetime import datetime, timezone , timedelta
+from pydantic import BaseModel, ValidationError , Field, field_validator
 import jwt
 
+class Login(BaseModel):
+  username: str = Field(min_length=1,max_length=30)
+  password: str
+  @field_validator("password")
+  @classmethod
+  def validate_password(cls, value):
+     if len(value) < 6:
+      raise ValueError("Password must contain at least 8 characters")
+     return value
+
+    
 secret_key ="dhfdksjfdskhfjueyurhfdsfgudef"
 def token_generator(user_id: int, role: str):
  payload= {"sub" : str(user_id), "role": role, "iat": datetime.now(timezone.utc), "exp": datetime.now(timezone.utc) + timedelta(minutes=15)}
@@ -25,8 +37,8 @@ def home():
 # above is equal to home = app.get("/")(home) -> The actual home() execution happens later, when FastAPI receives a matching GET / request.  
 
 @app.post("/login")
-def loginHandler(username: str, password: str):
-  if(username == "anuj" and password == "12345"):
+def loginHandler(credentials: Login):
+  if(credentials.username == "anuj" and credentials.password == "1234567"):
      jwt_token = token_generator(101, "ADMIN")
      return {
        "access_token": jwt_token,
@@ -50,11 +62,11 @@ def get_profile(credentials: HTTPAuthorizationCredentials = Depends(security)):
     "sub" : payload["sub"],
     "role" : payload["role"]
   }
- except jwt.exceptions.InvalidTokenError: 
-   raise HTTPException(status_code=401, detail="invalid token")
- 
+
  except jwt.exceptions.ExpiredSignatureError: 
    raise HTTPException(status_code=401, detail="token expired")
+ except jwt.exceptions.InvalidTokenError: 
+   raise HTTPException(status_code=401, detail="invalid token")
 
 def admin_required(credentials: HTTPAuthorizationCredentials = Depends(security)):
   token = credentials.credentials
