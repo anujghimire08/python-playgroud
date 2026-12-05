@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Depends, Path, Header
+from fastapi import FastAPI, HTTPException, Depends, Path, Header, Cookie
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from datetime import datetime, timezone , timedelta
 from pydantic import BaseModel, ValidationError , Field, field_validator
@@ -94,4 +94,8 @@ def get_product(product_id: int = Path(ge=1, description="info about product ids
 def get_client(x_client_version: str | None = Header(default="unknown")):
   return { "client_version": x_client_version }
 
-  
+
+# working with cookie
+@app.get("/theme")
+def get_theme(theme: str = Cookie(default="light")):
+  return {"current theme": theme}
