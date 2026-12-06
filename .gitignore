@@ -3,3 +3,4 @@ to-learn.txt
 __pycache__/
 .env
 *.py[cod]
+.vscode
