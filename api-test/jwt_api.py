@@ -1,7 +1,7 @@
-from fastapi import FastAPI, HTTPException, Depends, Path, Header, Cookie
+from fastapi import FastAPI, HTTPException, Depends, Path, Body, Header, Cookie, Query
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from datetime import datetime, timezone , timedelta
-from pydantic import BaseModel, ValidationError , Field, field_validator
+from pydantic import BaseModel, Field, field_validator
 import jwt
 
 class Login(BaseModel):
@@ -112,4 +112,31 @@ def create_product(product: ProductCreate):
   return {
     "message": "product created",
     "product": product.model_dump()
+  }
+
+class CustomerInfo(BaseModel):
+  customer_id: int = Field(gt=0)
+  name : str = Field(min_length=3, max_length=30)
+
+class ProductInfo(BaseModel):
+  product_id : int = Field(gt=0)
+  qunatity: int = Field(ge=1,le=1000)
+
+class OrderCreate(BaseModel): 
+  customer: CustomerInfo
+  product: ProductInfo
+
+@app.post("/create-order", status_code=201)
+def create_order(order: OrderCreate):
+  return {
+    "message": "order received",
+    "data" : order.model_dump()
+  }
+
+@app.post("/mix/{id}")
+def mix_params(limit: int = Query(ge=1, le=10),id : int = Path(ge=1), data : str = Body(min_length=1, max_length=20)):
+  return {
+    "query": limit ,
+    "body": data ,
+    "path": id ,
   }
