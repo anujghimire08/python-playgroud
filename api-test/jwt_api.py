@@ -1,7 +1,9 @@
 from fastapi import FastAPI, HTTPException, Depends, Path, Body, Header, Cookie, Query
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from datetime import datetime, timezone , timedelta
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, EmailStr
+from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError
 import jwt
 
 class Login(BaseModel):
@@ -30,6 +32,7 @@ app = FastAPI(
     }
 )
 security = HTTPBearer()
+pw_hasher = PasswordHasher()
 
 @app.get("/")
 def home():
@@ -139,4 +142,42 @@ def mix_params(limit: int = Query(ge=1, le=10),id : int = Path(ge=1), data : str
     "query": limit ,
     "body": data ,
     "path": id ,
+  }
+
+class SIGNUP_REQUEST(BaseModel):
+   username : str
+   @field_validator("username", mode="after", check_fields=True)
+   @classmethod
+   def username_validate(cls,value):
+     value = value.strip()
+     if(len(value) < 3):
+      raise ValueError("Username must contain at least 3 characters")
+     return value
+
+   email: EmailStr
+   
+   password: str = Field(min_length=8, max_length= 64)
+   @field_validator("password", mode="after", check_fields=True)
+   @classmethod
+   def password_validator(cls,value):
+     if not any(char.isupper() for char in value):
+       raise ValueError("password must contain atleast one uppercase")
+     if not any(char.islower() for char in value):
+       raise ValueError("password must contain atleast one lowercase")
+     if not any(char.isdigit() for char in value): 
+       raise ValueError("Password must contain a number")
+     return value
+
+
+
+class  SIGNUP_RESPONSE(BaseModel): 
+  username: str
+  email: EmailStr
+
+@app.post("/signup", response_model=SIGNUP_RESPONSE, status_code=201)
+def signup_handler(request: SIGNUP_REQUEST):
+  return {
+    "username": request.username,
+    "email": request.email,
+    "password": pw_hasher.hash(request.password)
   }
