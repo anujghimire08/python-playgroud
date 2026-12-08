@@ -90,7 +90,10 @@ def admin_dashboard(response: dict = Depends(admin_required)):
 
 
 @app.get("/products/{product_id}")
-def get_product(product_id: int = Path(ge=1, description="info about product ids")):
+def get_product(product_id: int = Path(description="info about product ids")):
+ if product_id <= 0:
+   raise HTTPException(status_code=400, detail="Invalid product ID")
+   
  return {"product_id": product_id}
 
 @app.get("/check-client")
