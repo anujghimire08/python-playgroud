@@ -1,0 +1,14 @@
+price1 = float(input("Enter price of product 1: "))
+price2 = float(input("Enter price of product 2: "))
+price3 = float(input("Enter price of product 3: "))
+price4 = float(input("Enter price of product 4: "))
+price5 = float(input("Enter price of product 5: "))
+discount_rate = float(input("Enter discount percentage: "))
+total_cost = price1 + price2 + price3 + price4 + price5
+average_price = total_cost / 5
+discount_amount = (total_cost * discount_rate) / 100
+final_amount = total_cost - discount_amount
+print("Total Cost =", total_cost)
+print("Average Price =", average_price)
+print("Discount Amount =", discount_amount)
+print("Final Amount =", final_amount)
