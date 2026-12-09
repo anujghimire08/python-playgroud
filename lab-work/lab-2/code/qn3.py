@@ -1,0 +1,1 @@
+print("eligible to vote" if int(input("enter age: ")) > 18 else "not eligible to vote")
