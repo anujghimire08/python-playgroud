@@ -36,6 +36,7 @@ pw_hasher = PasswordHasher()
 
 @app.get("/")
 def home():
+  print("end point end")
   return {"message": "SpinZone API is running!"}
 # above is equal to home = app.get("/")(home) -> The actual home() execution happens later, when FastAPI receives a matching GET / request.  
 
