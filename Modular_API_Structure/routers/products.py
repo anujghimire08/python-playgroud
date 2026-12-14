@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from schemas.products import ProductCreate, ProductResponse
 from services.products import get_all_products, get_products_by_id, create_product
 
@@ -19,3 +19,13 @@ def get_product_by_id(product_id: int):
   if product is None:
     raise HTTPException(status_code=404,  detail="Product not found")
   return product
+
+
+@router.get("/resource-check")
+async def resource_check(request: Request):
+    client = request.app.state.http_client
+
+    return {
+        "resource": "HTTPX AsyncClient",
+        "available": not client.is_closed
+    }
