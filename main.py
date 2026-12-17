@@ -69,4 +69,3 @@ print("First four characters:", name[:4])
 print("Reversed name:", name[::-1])
 print("Uppercase:", name.upper())
 
-
