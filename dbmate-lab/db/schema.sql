@@ -28,7 +28,8 @@ CREATE TABLE public.products (
     name text NOT NULL,
     price numeric(10,2) NOT NULL,
     stock integer DEFAULT 0 NOT NULL,
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    description text
 );
 
 
@@ -83,4 +84,5 @@ ALTER TABLE ONLY public.schema_migrations
 --
 
 INSERT INTO public.schema_migrations (version) VALUES
-    ('20261215072925');
+    ('20261215072925'),
+    ('20261218033539');
