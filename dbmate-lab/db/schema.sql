@@ -82,6 +82,20 @@ ALTER TABLE ONLY public.schema_migrations
 
 
 --
+-- Name: idx_price_stock; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_price_stock ON public.products USING btree (price, stock);
+
+
+--
+-- Name: idx_products_price; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_products_price ON public.products USING btree (price);
+
+
+--
 -- PostgreSQL database dump complete
 --
 
@@ -96,4 +110,6 @@ INSERT INTO public.schema_migrations (version) VALUES
     ('20261215072925'),
     ('20261218033539'),
     ('20261218055832'),
-    ('20261218062031');
+    ('20261218062031'),
+    ('20261218102331'),
+    ('20261218104452');
