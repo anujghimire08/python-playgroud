@@ -5,20 +5,62 @@ load_dotenv()
 
 client = genai.Client()
 
-response = client.interactions.create(
-   model="gemini-3.8-flash",
-   system_instruction="""You are a professional customer-support assistant
-    for SpinZone, a table tennis equipment store.
+MODEL = "gemini-3.8-flash"
 
-    Never invent product names, prices, or stock.
-    If product information is not provided, explain
-    that you need the current catalog to answer.
-    Be polite and concise.""",
+instructions = """
+You are a helpful assistant.
+Remember information from the current conversation.
+Answer questions using the conversation history.
+"""
 
-   input="Do you have a table tennis racket under Rs. 3,000?"
+history = [
+    {
+        "type": "user_input",
+        "content": [
+            {
+                "type": "text",
+                "text": "My favorite sport is bgmi."
+            }
+        ]
+    }
+]
+
+# FIRST REQUEST
+turn1 = client.interactions.create(
+    model=MODEL,
+    system_instruction=instructions,
+    input=history,
+    store=False
 )
 
-print(response.output_text)
+print("First response:")
+print(turn1.output_text)
 
+# Add Gemini's generated steps to our existing history
+history.extend(
+    turn1.steps
+)
+
+# Add the customer's next message
+history.append({
+    "type": "user_input",
+    "content": [
+        {
+            "type": "text",
+            "text": "What is my favorite sport?"
+        }
+    ]
+})
+
+# SECOND REQUEST
+turn2 = client.interactions.create(
+    model=MODEL,
+    system_instruction=instructions,
+    input=history,
+    store=False
+)
+
+print("\nSecond response:")
+print(turn2.output_text)
 
 client.close()
