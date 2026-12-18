@@ -29,7 +29,8 @@ CREATE TABLE public.products (
     price numeric(10,2) NOT NULL,
     stock integer DEFAULT 0 NOT NULL,
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    description text
+    description text,
+    sku text NOT NULL
 );
 
 
@@ -65,6 +66,14 @@ ALTER TABLE ONLY public.products
 
 
 --
+-- Name: products products_sku_unique; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.products
+    ADD CONSTRAINT products_sku_unique UNIQUE (sku);
+
+
+--
 -- Name: schema_migrations schema_migrations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -85,4 +94,6 @@ ALTER TABLE ONLY public.schema_migrations
 
 INSERT INTO public.schema_migrations (version) VALUES
     ('20261215072925'),
-    ('20261218033539');
+    ('20261218033539'),
+    ('20261218055832'),
+    ('20261218062031');
