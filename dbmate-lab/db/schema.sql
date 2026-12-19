@@ -56,7 +56,9 @@ CREATE TABLE public.products (
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     description text,
     sku text NOT NULL,
-    category_id bigint NOT NULL
+    category_id bigint NOT NULL,
+    CONSTRAINT products_price_positive CHECK ((price > (0)::numeric)),
+    CONSTRAINT products_stock_nonnegative CHECK ((stock >= 0))
 );
 
 
@@ -165,4 +167,5 @@ INSERT INTO public.schema_migrations (version) VALUES
     ('20261218104452'),
     ('20261218111548'),
     ('20261218112353'),
-    ('20261218114442');
+    ('20261218114442'),
+    ('20261219081413');
