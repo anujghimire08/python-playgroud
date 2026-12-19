@@ -245,7 +245,7 @@ ALTER TABLE ONLY public.product_tags
 --
 
 ALTER TABLE ONLY public.products
-    ADD CONSTRAINT products_category_id_fkey FOREIGN KEY (category_id) REFERENCES public.categories(id);
+    ADD CONSTRAINT products_category_id_fkey FOREIGN KEY (category_id) REFERENCES public.categories(id) ON DELETE RESTRICT;
 
 
 --
@@ -272,4 +272,5 @@ INSERT INTO public.schema_migrations (version) VALUES
     ('20261219081413'),
     ('20261219084607'),
     ('20261219112613'),
-    ('20261219114150');
+    ('20261219114150'),
+    ('20261219122756');
