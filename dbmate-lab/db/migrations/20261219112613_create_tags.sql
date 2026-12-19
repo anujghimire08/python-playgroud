@@ -1,0 +1,9 @@
+-- migrate:up
+CREATE TABLE tags(
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE
+);
+
+
+-- migrate:down
+DROP TABLE tags;

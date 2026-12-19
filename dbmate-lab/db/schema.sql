@@ -45,6 +45,27 @@ ALTER TABLE public.categories ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
 
 
 --
+-- Name: product_details; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.product_details (
+    product_id bigint NOT NULL,
+    weight numeric(6,2),
+    material text
+);
+
+
+--
+-- Name: product_tags; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.product_tags (
+    product_id bigint NOT NULL,
+    tag_id bigint NOT NULL
+);
+
+
+--
 -- Name: products; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -86,6 +107,30 @@ CREATE TABLE public.schema_migrations (
 
 
 --
+-- Name: tags; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.tags (
+    id bigint NOT NULL,
+    name text NOT NULL
+);
+
+
+--
+-- Name: tags_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+ALTER TABLE public.tags ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.tags_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
 -- Name: categories categories_name_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -99,6 +144,22 @@ ALTER TABLE ONLY public.categories
 
 ALTER TABLE ONLY public.categories
     ADD CONSTRAINT categories_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: product_details product_details_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.product_details
+    ADD CONSTRAINT product_details_pkey PRIMARY KEY (product_id);
+
+
+--
+-- Name: product_tags product_tags_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.product_tags
+    ADD CONSTRAINT product_tags_pkey PRIMARY KEY (product_id, tag_id);
 
 
 --
@@ -126,6 +187,22 @@ ALTER TABLE ONLY public.schema_migrations
 
 
 --
+-- Name: tags tags_name_key; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.tags
+    ADD CONSTRAINT tags_name_key UNIQUE (name);
+
+
+--
+-- Name: tags tags_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.tags
+    ADD CONSTRAINT tags_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: idx_price_stock; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -137,6 +214,30 @@ CREATE INDEX idx_price_stock ON public.products USING btree (price, stock);
 --
 
 CREATE INDEX idx_products_price ON public.products USING btree (price);
+
+
+--
+-- Name: product_details product_details_product_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.product_details
+    ADD CONSTRAINT product_details_product_fk FOREIGN KEY (product_id) REFERENCES public.products(id);
+
+
+--
+-- Name: product_tags product_tags_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.product_tags
+    ADD CONSTRAINT product_tags_product_id_fkey FOREIGN KEY (product_id) REFERENCES public.products(id);
+
+
+--
+-- Name: product_tags product_tags_tag_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.product_tags
+    ADD CONSTRAINT product_tags_tag_id_fkey FOREIGN KEY (tag_id) REFERENCES public.tags(id);
 
 
 --
@@ -168,4 +269,7 @@ INSERT INTO public.schema_migrations (version) VALUES
     ('20261218111548'),
     ('20261218112353'),
     ('20261218114442'),
-    ('20261219081413');
+    ('20261219081413'),
+    ('20261219084607'),
+    ('20261219112613'),
+    ('20261219114150');
